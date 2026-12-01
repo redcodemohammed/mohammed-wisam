@@ -1,16 +1,41 @@
 <script setup lang="ts">
-defineProps<{ title: string }>()
+import { sourceRepo } from '~/data/portfolio'
+
+const props = defineProps<{
+  /** module name shown as `pub mod <mod>;` */
+  mod: string
+  title: string
+  subtitle?: string
+  /** component file under app/components, for the "source" link */
+  source: string
+}>()
+
+const sourceUrl = computed(() => `${sourceRepo}/app/components/${props.source}`)
 </script>
 
 <template>
-  <div class="flex items-center gap-4 mb-12">
-    <StaggerText
-      as="h2"
-      :text="title"
-      prefix="$"
-      :step="40"
-      class="font-mono text-sm text-neutral-500"
-    />
-    <div class="h-px flex-1 bg-white/10" />
+  <div class="flex flex-col gap-2.5 mb-9">
+    <div class="flex items-center gap-3.5 font-mono text-sm">
+      <StaggerText
+        as="span"
+        :text="mod"
+        :label="`module ${mod}`"
+        prefix="pub mod"
+        prefix-class="text-syn-keyword"
+        suffix=";"
+        :step="40"
+        class="text-syn-field"
+      />
+      <span aria-hidden="true" class="h-px flex-1 bg-gradient-to-r from-accent-700/50 via-white/5 to-transparent" />
+      <a
+        :href="sourceUrl"
+        target="_blank"
+        rel="noopener"
+        class="text-[13px] text-dim hover:text-accent-300 transition-colors"
+        :aria-label="`View the source of the ${title} section on GitHub`"
+      >source</a>
+    </div>
+    <h2 class="font-display font-semibold text-3xl md:text-4xl tracking-[-0.01em] text-stone-50">{{ title }}</h2>
+    <p v-if="subtitle" class="font-serif text-lg text-muted">{{ subtitle }}</p>
   </div>
 </template>

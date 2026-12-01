@@ -1,42 +1,41 @@
 <script setup lang="ts">
 import { about, profile } from '~/data/portfolio'
+
+const facts = [
+  { key: 'currently', value: profile.currently },
+  { key: 'based_in', value: profile.location },
+  { key: 'building', value: profile.building }
+]
 </script>
 
 <template>
-  <section id="about" class="py-24">
-    <div class="max-w-6xl mx-auto px-6">
-      <SectionHeader title="about" />
+  <section id="about" class="py-16">
+    <SectionHeader mod="about" title="About" source="AboutSection.vue" />
 
-      <RevealOnScroll>
-        <div class="grid lg:grid-cols-[1.5fr_1fr] gap-12 items-start">
-          <p class="text-xl md:text-2xl leading-relaxed text-neutral-300">
-            <template v-for="(part, i) in about" :key="i">
-              <span v-if="part.highlight" class="text-neutral-50">{{ part.text }}</span>
-              <template v-else>{{ part.text }}</template>
-            </template>
-          </p>
+    <RevealOnScroll>
+      <div class="grid grid-cols-1 xl:grid-cols-[1.5fr_1fr] gap-10 items-start">
+        <p class="font-serif text-xl md:text-2xl leading-relaxed text-copy">
+          <template v-for="(part, i) in about" :key="i">
+            <span v-if="part.highlight" class="text-accent-300">{{ part.text }}</span>
+            <template v-else>{{ part.text }}</template>
+          </template>
+        </p>
 
-          <div class="border border-white/10 rounded-xl p-8 bg-white/[0.02]">
-            <div class="font-display font-medium text-6xl text-neutral-50 tabular-nums">{{ profile.yearsOfExperience }}</div>
-            <div class="text-sm text-neutral-500 mt-2">years of hands-on experience</div>
-            <div class="h-px bg-white/10 my-6" />
-            <dl class="font-mono text-sm space-y-2">
-              <div class="flex gap-4">
-                <dt class="text-neutral-600 w-20 shrink-0">currently</dt>
-                <dd class="text-neutral-300">{{ profile.currently }}</dd>
-              </div>
-              <div class="flex gap-4">
-                <dt class="text-neutral-600 w-20 shrink-0">based in</dt>
-                <dd class="text-neutral-300">{{ profile.location }}</dd>
-              </div>
-              <div class="flex gap-4">
-                <dt class="text-neutral-600 w-20 shrink-0">building</dt>
-                <dd class="text-neutral-300">{{ profile.building }}</dd>
-              </div>
-            </dl>
+        <div class="rounded-xl border border-line bg-panel p-7">
+          <div class="flex items-baseline gap-3">
+            <span class="font-display font-bold text-6xl leading-none text-accent-400 tabular-nums">{{ profile.yearsOfExperience }}</span>
+            <span class="text-[15px] text-muted">years of hands-on experience</span>
+          </div>
+          <div class="h-px bg-line my-6" />
+          <div class="font-mono text-sm leading-7 text-syn-field" role="group" aria-label="Quick facts">
+            <div class="whitespace-pre"><span class="text-syn-keyword">let</span>{{ ' me ' }}<span class="text-syn-punct">=</span>{{ ' ' }}<span class="text-syn-type">Engineer</span>{{ ' ' }}<span class="text-syn-punct">{</span></div>
+            <div v-for="fact in facts" :key="fact.key" class="pl-8 -indent-4">
+              {{ fact.key }}<span class="text-syn-punct">:</span>{{ ' ' }}<span class="text-syn-string">"{{ fact.value }}"</span><span class="text-syn-punct">,</span>
+            </div>
+            <div class="text-syn-punct">};</div>
           </div>
         </div>
-      </RevealOnScroll>
-    </div>
+      </div>
+    </RevealOnScroll>
   </section>
 </template>

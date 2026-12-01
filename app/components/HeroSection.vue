@@ -1,77 +1,61 @@
 <script setup lang="ts">
 import { profile, socials } from '~/data/portfolio'
 
-const stampShown = ref(false)
-const reduced = ref(false)
-
-onMounted(() => {
-  reduced.value = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  requestAnimationFrame(() => {
-    stampShown.value = true
-  })
-})
+const status = `"${profile.availability}"`
 </script>
 
 <template>
-  <section id="top" class="relative min-h-screen flex items-center pt-24 pb-16">
-    <div aria-hidden="true" class="absolute inset-0 overflow-hidden pointer-events-none select-none">
-      <div
-        class="absolute -bottom-10 -right-6 text-right font-display font-medium uppercase leading-[0.82] tracking-[-0.03em] text-transparent text-[24vw] lg:text-[19rem] transition-[opacity,transform] duration-700 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)]"
-        :class="stampShown || reduced ? 'opacity-100 scale-100 -rotate-6' : 'opacity-0 scale-[1.06] -rotate-3'"
-        style="-webkit-text-stroke: 1px rgba(255, 255, 255, 0.08)"
-      >
-        Mohammed<br>Wisam
-      </div>
-    </div>
-    <div class="relative max-w-6xl mx-auto px-6 w-full">
-      <div>
-        <StaggerText
-          as="p"
-          :text="profile.availability"
-          prefix="$"
-          :step="20"
-          class="font-mono text-sm text-neutral-500 mb-8" />
+  <section id="top" class="flex flex-col xl:flex-row xl:items-center gap-12 pt-10 pb-20 md:pt-16">
+    <div class="flex-1 min-w-0">
+      <StaggerText
+        as="p"
+        :text="status"
+        :label="profile.availability"
+        prefix="#[status ="
+        prefix-class="text-syn-punct"
+        suffix="]"
+        :step="20"
+        class="font-mono text-sm text-syn-string mb-6"
+      />
 
-        <StaggerText
-          as="h1"
-          :text="profile.name"
-          :step="50"
-          class="font-display font-medium leading-[1.02] tracking-[-0.02em] text-neutral-50 text-6xl md:text-8xl" />
+      <h1 class="font-display font-bold leading-[0.98] tracking-[-0.025em] text-stone-50 text-6xl md:text-7xl 2xl:text-8xl">
+        <StaggerText as="span" text="Mohammed" :step="50" class="block" />
+        <span class="block"><StaggerText as="span" text="Wisam" :step="50" /><span class="text-accent-400">.</span></span>
+      </h1>
 
-        <StaggerText as="p" :text="profile.role" :step="14" class="text-xl md:text-2xl text-neutral-300 mt-6" />
+      <StaggerText as="p" :text="profile.role" :step="14" class="text-xl md:text-2xl text-accent-300 mt-6" />
 
-        <RevealOnScroll :delay="700">
-          <p class="text-neutral-400 mt-4 max-w-xl leading-relaxed">
-            {{ profile.tagline }}
-          </p>
-        </RevealOnScroll>
+      <RevealOnScroll :delay="700">
+        <p class="font-serif text-lg md:text-[19px] leading-relaxed text-copy mt-4 max-w-xl">
+          <span class="font-mono text-[15px] text-dim select-none" aria-hidden="true">//! </span>{{ profile.tagline }}
+        </p>
+      </RevealOnScroll>
 
-        <RevealOnScroll :delay="850">
-          <div class="flex flex-wrap items-center gap-4 mt-8">
-            <UButton size="lg" icon="i-tabler-file-text" :to="profile.resumeUrl" target="_blank">View Resume</UButton>
-            <UButton
-              size="lg"
-              color="neutral"
-              variant="outline"
-              icon="i-tabler-brand-github"
-              :to="profile.githubUrl"
-              target="_blank">
-              GitHub
-            </UButton>
-            <div class="flex items-center gap-1 ml-2">
-              <UTooltip v-for="social in socials" :key="social.label" :text="social.label">
-                <a
-                  :href="social.url"
-                  :target="social.url.startsWith('http') ? '_blank' : undefined"
-                  class="p-2 text-neutral-500 hover:text-neutral-200 transition-colors"
-                  :aria-label="social.label">
-                  <UIcon :name="social.icon" class="text-xl" />
-                </a>
-              </UTooltip>
-            </div>
+      <RevealOnScroll :delay="850">
+        <div class="flex flex-wrap items-center gap-3 mt-8">
+          <UButton size="lg" icon="i-tabler-file-text" :to="profile.resumeUrl" target="_blank">View Resume</UButton>
+          <UButton size="lg" color="neutral" variant="outline" icon="i-tabler-brand-github" :to="profile.githubUrl" target="_blank">
+            GitHub
+          </UButton>
+          <div class="flex items-center ml-1">
+            <UTooltip v-for="social in socials.filter(s => s.label !== 'GitHub')" :key="social.label" :text="social.label">
+              <a
+                :href="social.url"
+                :target="social.url.startsWith('http') ? '_blank' : undefined"
+                rel="noopener"
+                class="inline-flex items-center justify-center size-11 text-muted hover:text-accent-300 transition-colors"
+                :aria-label="social.label"
+              >
+                <UIcon :name="social.icon" class="text-xl" />
+              </a>
+            </UTooltip>
           </div>
-        </RevealOnScroll>
-      </div>
+        </div>
+      </RevealOnScroll>
     </div>
+
+    <RevealOnScroll :delay="400" class="xl:w-[520px] shrink-0">
+      <CodePanel />
+    </RevealOnScroll>
   </section>
 </template>

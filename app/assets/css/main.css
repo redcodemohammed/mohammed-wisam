@@ -2,45 +2,70 @@
 @import '@nuxt/ui';
 
 @theme {
-  --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
-  --font-mono: 'Geist Mono', ui-monospace, monospace;
+  /* rustdoc-flavoured type: Fira Sans for UI, Source Serif 4 for prose, Fira Code for code */
+  --font-display: 'Fira Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Source Serif 4', Georgia, ui-serif, serif;
+  --font-mono: 'Fira Code', ui-monospace, monospace;
 
-  --color-accent-50: #fcffe8;
-  --color-accent-100: #f6ffc2;
-  --color-accent-200: #efff88;
-  --color-accent-300: #e6fb45;
-  --color-accent-400: #d8f213;
-  --color-accent-500: #bcd806;
-  --color-accent-600: #93ac02;
-  --color-accent-700: #6f8206;
-  --color-accent-800: #58670b;
-  --color-accent-900: #49560e;
-  --color-accent-950: #262f02;
+  /* Rust / oxidised copper accent */
+  --color-accent-50: #fff4ed;
+  --color-accent-100: #ffe5d3;
+  --color-accent-200: #ffc8a6;
+  --color-accent-300: #ffa36f;
+  --color-accent-400: #fb7a3c;
+  --color-accent-500: #f05a17;
+  --color-accent-600: #d8430d;
+  --color-accent-700: #b3330e;
+  --color-accent-800: #8e2b13;
+  --color-accent-900: #732613;
+  --color-accent-950: #3e1007;
 
-  --color-ink: #0a0a0b;
+  /* warm, flat near-black surfaces (no glows) */
+  --color-ink: #110d0b;
+  --color-ink-deep: #0b0807;
+  --color-panel: #1a1411;
+  --color-panel-2: #221a16;
+  --color-line: #30261f;
+
+  /* text on ink, all >= 4.5:1 */
+  --color-copy: #c9bfb6;
+  --color-muted: #a89d93;
+  --color-dim: #958a80;
+
+  /* syntax highlighting for the Rust-flavoured code touches */
+  --color-syn-keyword: #fb7a3c;
+  --color-syn-type: #e5b567;
+  --color-syn-string: #b5c878;
+  --color-syn-field: #d6c7b8;
+  --color-syn-punct: #958a80;
+  --color-cargo: #8fbf6a;
+  --color-rustc-error: #f2685c;
+  --color-rustc-gutter: #7aa2d6;
+  --color-rustc-help: #7fc8a9;
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
 }
 
 body {
-  @apply bg-ink text-neutral-200 font-display antialiased;
+  @apply bg-ink text-stone-100 font-display antialiased;
+}
+
+.font-mono {
+  font-variant-ligatures: contextual common-ligatures;
 }
 
 ::selection {
-  background: var(--color-accent-400);
+  background: var(--color-accent-500);
   color: var(--color-ink);
 }
 
-.liquid-glass {
-  backdrop-filter: url(#liquid-nav) saturate(1.1);
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .liquid-glass {
-    backdrop-filter: none;
+  html {
+    scroll-behavior: auto;
   }
 }

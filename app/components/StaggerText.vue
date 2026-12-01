@@ -1,10 +1,15 @@
 <script setup lang="ts">
 const props = withDefaults(defineProps<{
   text: string
+  /** accessible label, when the visible text is decorated (e.g. snake_case) */
+  label?: string
   as?: string
   prefix?: string
+  suffix?: string
+  prefixClass?: string
+  suffixClass?: string
   step?: number
-}>(), { as: 'span', step: 30 })
+}>(), { as: 'span', step: 30, prefixClass: 'text-accent-400', suffixClass: 'text-syn-punct' })
 
 const GLYPHS = '!<>-_\\/[]{}=+*^?#$%&@'
 const SETTLE_MS = 160
@@ -76,8 +81,8 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <component :is="as" ref="el" :aria-label="text">
-    <span v-if="prefix" aria-hidden="true" class="text-accent-400">{{ prefix }}{{ ' ' }}</span>
+  <component :is="as" ref="el" :aria-label="label ?? text">
+    <span v-if="prefix" aria-hidden="true" :class="prefixClass">{{ prefix }}{{ ' ' }}</span>
     <span aria-hidden="true">
       <template v-for="(word, wi) in words" :key="wi">
         <span class="inline-block whitespace-nowrap">
@@ -92,5 +97,6 @@ onUnmounted(() => {
         <template v-if="wi < words.length - 1">{{ ' ' }}</template>
       </template>
     </span>
+    <span v-if="suffix" aria-hidden="true" :class="suffixClass">{{ suffix }}</span>
   </component>
 </template>

@@ -35,15 +35,9 @@ useHead({
 <template>
   <UApp>
     <SiteNav />
-    <ScrollMarker />
-    <main>
-      <HeroSection />
-      <AboutSection />
-      <ExperienceSection />
-      <SkillsSection />
-      <ProjectsSection />
-      <EducationSection />
-    </main>
+    <NuxtPage />
     <SiteFooter />
+    <JumpPalette />
+    <FerrisEgg />
   </UApp>
 </template>
