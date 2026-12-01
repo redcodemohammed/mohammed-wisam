@@ -8,8 +8,23 @@ export const profile = {
   phone: '+964 772 105 7944',
   website: 'https://mohammedwisam.is-a.dev/',
   yearsOfExperience: '4+',
-  resumeUrl: '/pdf/resume.pdf'
+  resumeUrl: '/pdf/resume.pdf',
+  githubUrl: 'https://github.com/redcodemohammed/',
+  availability: 'open to opportunities',
+  tagline:
+    'I build scalable APIs, real-time systems, and automated DevOps workflows — modernizing legacy architectures and shipping complete products end-to-end across TypeScript, Rust, and Nuxt / React.',
+  currently: 'Software Engineer @ Al Qaseh',
+  building: 'ShopZoon (AstraIQ)'
 } as const
+
+/** About paragraph, split into segments so key phrases can be highlighted. */
+export const about: { text: string, highlight?: boolean }[] = [
+  { text: "I'm a full-stack engineer who cares about the whole lifecycle — from database schema to deploy pipeline. Lately that means " },
+  { text: 'Rust and TypeScript', highlight: true },
+  { text: ' backends, ' },
+  { text: 'Nuxt', highlight: true },
+  { text: ' frontends, and infrastructure that ships with a git tag instead of a prayer. I dig into the unglamorous problems — hung transactions, 15 MB image payloads, dev servers running in production — and fix them for good.' }
+]
 
 export const socials = [
   { label: 'GitHub', icon: 'i-tabler-brand-github', url: 'https://github.com/redcodemohammed/' },

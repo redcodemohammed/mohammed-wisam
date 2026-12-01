@@ -1,75 +1,36 @@
-# Nuxt UI Minimal Starter
+# Mohammed Wisam — Portfolio
 
-Look at [Nuxt docs](https://nuxt.com/docs/getting-started/introduction) and [Nuxt UI docs](https://ui.nuxt.com) to learn more.
+Source for my personal portfolio site: [mohammedwisam.is-a.dev](https://mohammedwisam.is-a.dev/).
 
-## Setup
+A single-page site covering my experience, skills, projects and education, with a downloadable resume.
 
-Make sure to install the dependencies:
+## Stack
 
-```bash
-# npm
-npm install
+- [Nuxt 4](https://nuxt.com) as a client-rendered SPA (`ssr: false`)
+- [Nuxt UI 3](https://ui.nuxt.com) and Tailwind CSS 4
+- Space Grotesk and Geist Mono, self-hosted via `@nuxtjs/google-fonts`
+- Tabler, MDI and Logos icon sets through Iconify
 
-# pnpm
-pnpm install
+## Editing content
 
-# yarn
-yarn install
+All text on the site lives in [`app/data/portfolio.ts`](app/data/portfolio.ts): profile details, the hero tagline, the About paragraph, experience, skills, projects, education and social links. Change it there and the sections update; the components in `app/components/` only handle layout and animation.
 
-# bun
-bun install
-```
+The resume served by the site is [`public/pdf/resume.pdf`](public/pdf/resume.pdf).
 
-## Development Server
+## Running locally
 
-Start the development server on `http://localhost:3000`:
+Requires Node 20.12 or newer (`.nvmrc` pins 22). The repo uses Bun's lockfile, but npm works too.
 
 ```bash
-# npm
-npm run dev
-
-# pnpm
-pnpm run dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
+bun install      # or: npm install
+bun run dev      # dev server on http://localhost:3000
 ```
 
-## Production
-
-Build the application for production:
+## Building
 
 ```bash
-# npm
-npm run build
-
-# pnpm
-pnpm run build
-
-# yarn
-yarn build
-
-# bun
-bun run build
+bun run generate # static site in .output/public
+bun run preview  # serve the build locally
 ```
 
-Locally preview production build:
-
-```bash
-# npm
-npm run preview
-
-# pnpm
-pnpm run preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
-```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+The output of `generate` is plain static files and can be deployed to any static host.
