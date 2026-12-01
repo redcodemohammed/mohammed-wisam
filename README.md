@@ -6,10 +6,10 @@ A single-page site covering my experience, skills, projects and education, with 
 
 ## Stack
 
-- [Nuxt 4](https://nuxt.com) as a client-rendered SPA (`ssr: false`)
+- [Nuxt 4](https://nuxt.com), with the single page prerendered to static HTML at build time
 - [Nuxt UI 3](https://ui.nuxt.com) and Tailwind CSS 4
 - Space Grotesk and Geist Mono, self-hosted via `@nuxtjs/google-fonts`
-- Tabler, MDI and Logos icon sets through Iconify
+- Tabler, MDI and Logos icon sets through Iconify, bundled into the build
 
 ## Editing content
 
