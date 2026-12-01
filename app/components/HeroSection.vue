@@ -27,14 +27,14 @@ onMounted(() => {
       <div>
         <StaggerText
           as="p"
-          text="open to opportunities"
+          :text="profile.availability"
           prefix="$"
           :step="20"
           class="font-mono text-sm text-neutral-500 mb-8" />
 
         <StaggerText
           as="h1"
-          text="Mohammed Wisam"
+          :text="profile.name"
           :step="50"
           class="font-display font-medium leading-[1.02] tracking-[-0.02em] text-neutral-50 text-6xl md:text-8xl" />
 
@@ -42,8 +42,7 @@ onMounted(() => {
 
         <RevealOnScroll :delay="700">
           <p class="text-neutral-400 mt-4 max-w-xl leading-relaxed">
-            I build scalable APIs, real-time systems, and automated DevOps workflows — modernizing legacy architectures
-            and shipping complete products end-to-end across TypeScript, Rust, and Nuxt / React.
+            {{ profile.tagline }}
           </p>
         </RevealOnScroll>
 
@@ -55,7 +54,7 @@ onMounted(() => {
               color="neutral"
               variant="outline"
               icon="i-tabler-brand-github"
-              to="https://github.com/redcodemohammed/"
+              :to="profile.githubUrl"
               target="_blank">
               GitHub
             </UButton>
