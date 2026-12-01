@@ -9,8 +9,8 @@ const { stop } = useIntersectionObserver(
   el,
   ([entry]) => {
     if (!entry?.isIntersecting) return
-    shown.value = true
     stop()
+    whenIntroDone(() => { shown.value = true })
   },
   { threshold: 0.1 }
 )

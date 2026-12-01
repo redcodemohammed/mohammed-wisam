@@ -28,7 +28,9 @@ useSeoMeta({
 })
 
 useHead({
-  link: [{ rel: 'canonical', href: siteUrl }]
+  link: [{ rel: 'canonical', href: siteUrl }],
+  // First-visit cargo build intro; runs before paint, see app/utils/build-intro.ts
+  script: [{ key: 'build-intro', innerHTML: buildIntroScript, tagPosition: 'bodyOpen' }]
 })
 </script>
 
