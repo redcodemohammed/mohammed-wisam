@@ -6,7 +6,7 @@ const status = `"${profile.availability}"`
 
 <template>
   <section id="top" class="flex flex-col xl:flex-row xl:items-center gap-12 pt-10 pb-20 md:pt-16">
-    <div class="flex-1 min-w-0">
+    <div class="flex-1 min-w-0 @container">
       <StaggerText
         as="p"
         :text="status"
@@ -18,7 +18,7 @@ const status = `"${profile.availability}"`
         class="font-mono text-sm text-syn-string mb-6"
       />
 
-      <h1 class="font-display font-bold leading-[0.98] tracking-[-0.025em] text-stone-50 text-6xl md:text-7xl 2xl:text-8xl">
+      <h1 class="font-display font-bold leading-[0.98] tracking-[-0.025em] text-stone-50 text-[min(3.75rem,19cqi)] md:text-[min(4.5rem,19cqi)] xl:text-[min(6rem,19cqi)]">
         <StaggerText as="span" text="Mohammed" :step="50" class="block" />
         <span class="block"><StaggerText as="span" text="Wisam" :step="50" /><span class="text-accent-400">.</span></span>
       </h1>
