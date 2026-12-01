@@ -1,14 +1,14 @@
 ---
-title: "Placeholder: how a note looks"
-description: A sample note that shows every building block a real note can use. Delete this file before the first real note goes live.
+title: "Example: how a note looks"
+description: A sample note that shows every building block a real note can use.
 date: "2026-12-01"
-chapter: Placeholder
+chapter: Examples
 series: Notes layout preview
 part: 1
 tags: [meta]
 ---
 
-This is a **placeholder note**. It exists so you can see the layout, the code blocks and the series box before any real note is written. Delete `content/notes/placeholder-how-notes-look.md` and its sibling when you publish the first real one.
+This is an **example note**. It shows the layout, the code blocks and the series box. Example notes live in `content/examples/` and are not published; copy one into `content/notes/` to preview it.
 
 ## Prose
 

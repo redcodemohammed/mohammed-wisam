@@ -1,8 +1,8 @@
 ---
-title: "Placeholder: series part two"
-description: The second part of a sample series, to show the series box and the older/newer links. Delete before launch.
+title: "Example: series part two and frontmatter"
+description: The second part of a sample series, with a reference for every frontmatter field.
 date: "2026-12-02"
-chapter: Placeholder
+chapter: Examples
 series: Notes layout preview
 part: 2
 tags: [meta]

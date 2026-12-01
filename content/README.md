@@ -6,6 +6,10 @@ Each Markdown file in `content/notes/` is one note at `/notes/<file-name>`. The 
 
 Run `bun run dev` and click **Edit this page** (bottom left) on any page. Studio edits the Markdown files in `content/` directly, with a visual editor or a code editor, and a form for the frontmatter. It only runs locally; commit and push your changes as usual to publish.
 
+## Examples
+
+`content/examples/` holds example notes for reference: every building block (`how-a-note-looks.md`), every frontmatter field (`frontmatter-reference.md`) and a three-part series (`series-node-to-axum-*.md`). They are not published. To see one rendered, copy it into `content/notes/` and run `bun run dev`.
+
 ## Frontmatter
 
 | Field | Required | What it does |
@@ -35,7 +39,7 @@ series: From Node.js to Axum
 part: 2
 ```
 
-The parts can sit in any chapter, but keeping them in one chapter keeps the sidebar tidy. The `placeholder-node-to-axum-*.md` notes are a full three-part example.
+The parts can sit in any chapter, but keeping them in one chapter keeps the sidebar tidy. `content/examples/series-node-to-axum-*.md` is a full three-part example.
 
 ## Code blocks
 
