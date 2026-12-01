@@ -5,7 +5,6 @@ export const profile = {
     'Full-Stack Software Engineer with production experience building scalable APIs, real-time systems, and automated DevOps workflows. Proven track record modernizing legacy architectures, standardizing Docker and CI/CD pipelines, and delivering complete web and mobile products end-to-end across TypeScript, Rust, and Nuxt / React frontends.',
   location: 'Karbala, Iraq',
   email: 'mo.wisam@proton.me',
-  phone: '+964 772 105 7944',
   website: 'https://mohammedwisam.is-a.dev/',
   yearsOfExperience: '4+',
   resumeUrl: '/pdf/resume.pdf',
@@ -14,8 +13,13 @@ export const profile = {
   tagline:
     'I build scalable APIs, real-time systems, and automated DevOps workflows — modernizing legacy architectures and shipping complete products end-to-end across TypeScript, Rust, and Nuxt / React.',
   currently: 'Software Engineer @ Al Qaseh',
-  building: 'ShopZoon (AstraIQ)'
+  building: 'ShopZoon (AstraIQ)',
+  /** printed when the hero code panel is "run" */
+  runOutput: 'Hi, I’m Mohammed. I build backends in Rust and TypeScript, and I ship them end-to-end.'
 } as const
+
+/** Public source of this site, used for the per-section "source" links. */
+export const sourceRepo = 'https://github.com/redcodemohammed/mohammed-wisam/blob/main'
 
 /** About paragraph, split into segments so key phrases can be highlighted. */
 export const about: { text: string, highlight?: boolean }[] = [
@@ -30,8 +34,7 @@ export const socials = [
   { label: 'GitHub', icon: 'i-tabler-brand-github', url: 'https://github.com/redcodemohammed/' },
   { label: 'LinkedIn', icon: 'i-tabler-brand-linkedin', url: 'https://www.linkedin.com/in/redcodemohammed/' },
   { label: 'YouTube', icon: 'i-tabler-brand-youtube', url: 'https://www.youtube.com/@%D9%85%D8%AD%D9%85%D8%AF_%D9%88%D8%B3%D8%A7%D9%85' },
-  { label: 'Email', icon: 'i-tabler-mail', url: 'mailto:mo.wisam@proton.me' },
-  { label: 'Phone', icon: 'i-tabler-phone', url: 'tel:+9647721057944' }
+  { label: 'Email', icon: 'i-tabler-mail', url: 'mailto:mo.wisam@proton.me' }
 ] as const
 
 export interface Experience {

@@ -1,27 +1,22 @@
+/** Typing 7-7-8-0 anywhere brings out Ferris with the author credit. */
 export const useByMo = () => {
-  const timesPressed = ref(0)
+  const egg = useFerrisEgg()
+  const sequence = ['Digit7', 'Digit7', 'Digit8', 'Digit0']
+  let step = 0
 
   onMounted(() => {
-    document.addEventListener('keydown', {
-      // listen for the keydown sequence 7-7-8-0 in order
-      handleEvent: (event: KeyboardEvent) => {
-        if (timesPressed.value === 0 && event.code === 'Digit7') {
-          timesPressed.value++
-        } else if (timesPressed.value === 1 && event.code === 'Digit7') {
-          timesPressed.value++
-        } else if (timesPressed.value === 2 && event.code === 'Digit8') {
-          timesPressed.value++
-        } else if (timesPressed.value === 3 && event.code === 'Digit0') {
-          timesPressed.value++
-        } else if (event.code !== 'Digit7' && event.code !== 'Digit8' && event.code !== 'Digit0') {
-          timesPressed.value = 0
-        }
-
-        if (timesPressed.value === 4) {
-          alert('This app was developed by Mohammed Wisam <3 aka @redcodemohammed')
-          timesPressed.value = 0
-        }
+    const onKey = (event: KeyboardEvent) => {
+      if (event.code === sequence[step]) {
+        step++
+      } else {
+        step = event.code === sequence[0] ? 1 : 0
       }
-    })
+      if (step === sequence.length) {
+        egg.value = true
+        step = 0
+      }
+    }
+    document.addEventListener('keydown', onKey)
+    onUnmounted(() => document.removeEventListener('keydown', onKey))
   })
 }

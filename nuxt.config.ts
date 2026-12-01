@@ -25,8 +25,9 @@ export default defineNuxtConfig({
 
   googleFonts: {
     families: {
-      'Space Grotesk': [400, 500, 600, 700],
-      'Geist Mono': [400, 500, 700]
+      'Fira Sans': [400, 500, 600, 700],
+      'Fira Code': [400, 500, 700],
+      'Source Serif 4': [400, 600]
     },
     download: true,
     outputDir: 'app/assets/fonts',

@@ -1,102 +1,46 @@
 <script setup lang="ts">
 import { profile } from '~/data/portfolio'
 
-const links = [
-  { label: 'About', to: '#about' },
-  { label: 'Experience', to: '#experience' },
-  { label: 'Skills', to: '#skills' },
-  { label: 'Projects', to: '#projects' },
-  { label: 'Education', to: '#education' },
-  { label: 'Contact', to: '#contact' }
-]
-
-const open = ref(false)
-const shown = ref(false)
-const reduced = ref(false)
-
-onMounted(() => {
-  reduced.value = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  requestAnimationFrame(() => {
-    shown.value = true
-  })
-})
+const jumpOpen = useJumpOpen()
+const navLinks = sections.filter(s => ['about', 'experience', 'projects', 'contact'].includes(s.id))
 </script>
 
 <template>
-  <header
-    class="fixed top-0 inset-x-0 z-50 border-b border-white/10 transition-[opacity,transform] duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)]"
-    :class="shown || reduced ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-1'"
-  >
-    <svg aria-hidden="true" class="absolute size-0">
-      <defs>
-        <filter id="liquid-nav">
-          <feTurbulence type="fractalNoise" baseFrequency="0.008 0.03" numOctaves="2" seed="7" result="noise" />
-          <feDisplacementMap in="SourceGraphic" in2="noise" scale="7" xChannelSelector="R" yChannelSelector="G" result="disp" />
-          <feComponentTransfer in="disp">
-            <feFuncR type="linear" slope="0.3" />
-            <feFuncG type="linear" slope="0.3" />
-            <feFuncB type="linear" slope="0.3" />
-          </feComponentTransfer>
-        </filter>
-      </defs>
-    </svg>
-    <div aria-hidden="true" class="absolute inset-0 bg-ink/50 backdrop-blur-[3px]" />
-    <div aria-hidden="true" class="absolute inset-0 liquid-glass" />
-    <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-white/[0.04] via-transparent to-black/20 pointer-events-none" />
+  <header class="sticky top-0 z-50 border-b border-line bg-ink/90 backdrop-blur-sm">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 h-16 flex items-center gap-4 lg:gap-8">
+      <NuxtLink to="/" class="flex items-center gap-2.5 font-mono font-bold text-lg text-stone-50 shrink-0" aria-label="Mohammed Wisam, home">
+        <FerrisImg class="w-10" />
+        <span>mw<span class="text-accent-400">.rs</span></span>
+      </NuxtLink>
 
-    <div class="relative max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-      <a href="#top" class="font-display font-medium text-lg text-neutral-50">
-        mw<span class="text-accent-400">.</span>
-      </a>
+      <button
+        type="button"
+        class="hidden sm:flex flex-1 max-w-md items-center gap-2.5 h-10 px-3 rounded-lg border border-line bg-panel text-dim text-sm hover:border-accent-500/50 transition-colors cursor-pointer"
+        aria-keyshortcuts="S Control+K Meta+K"
+        @click="jumpOpen = true"
+      >
+        <UIcon name="i-tabler-search" class="size-4" />
+        <span class="flex-1 text-left">Jump to a section…</span>
+        <kbd class="font-mono text-xs border border-line rounded px-1.5 text-muted">S</kbd>
+      </button>
 
-      <nav class="hidden md:flex items-center gap-8">
+      <nav aria-label="Primary" class="ml-auto flex items-center gap-1 sm:gap-6">
         <a
-          v-for="link in links"
-          :key="link.to"
-          :href="link.to"
-          class="text-sm text-neutral-400 hover:text-neutral-50 transition-colors"
-        >
-          {{ link.label }}
-        </a>
+          v-for="link in navLinks"
+          :key="link.id"
+          :href="`/#${link.id}`"
+          class="hidden md:inline text-[15px] text-muted hover:text-stone-50 transition-colors"
+        >{{ link.label }}</a>
         <UButton
-          size="sm"
-          icon="i-tabler-file-text"
-          :to="profile.resumeUrl"
-          target="_blank"
-        >
-          Resume
-        </UButton>
-      </nav>
-
-      <div class="md:hidden flex items-center gap-2">
-        <UButton
-          size="sm"
-          icon="i-tabler-file-text"
-          :to="profile.resumeUrl"
-          target="_blank"
-        >
-          Resume
-        </UButton>
-        <UButton
+          class="sm:hidden"
           color="neutral"
           variant="ghost"
-          icon="i-tabler-menu-2"
-          aria-label="Menu"
-          @click="open = !open"
+          icon="i-tabler-search"
+          aria-label="Jump to a section"
+          @click="jumpOpen = true"
         />
-      </div>
+        <UButton icon="i-tabler-file-text" :to="profile.resumeUrl" target="_blank">Resume</UButton>
+      </nav>
     </div>
-
-    <nav v-if="open" class="relative md:hidden border-t border-white/10 bg-ink/95 px-6 py-4 flex flex-col gap-4">
-      <a
-        v-for="link in links"
-        :key="link.to"
-        :href="link.to"
-        class="text-sm text-neutral-300 hover:text-neutral-50 transition-colors"
-        @click="open = false"
-      >
-        {{ link.label }}
-      </a>
-    </nav>
   </header>
 </template>
