@@ -22,6 +22,24 @@ const openUrl = (url: string) => {
   window.open(url, url.startsWith('http') || url.endsWith('.pdf') ? '_blank' : '_self', 'noopener')
 }
 
+// Note titles and headings come from a small prerendered JSON file, fetched the first time the palette opens.
+type NotesIndex = { notes: { path: string, title: string, chapter: string }[], headings: { path: string, title: string, note: string }[] }
+const notesIndex = ref<NotesIndex>({ notes: [], headings: [] })
+let notesLoaded = false
+watch(open, async (isOpen) => {
+  if (!isOpen || notesLoaded) return
+  notesLoaded = true
+  try {
+    notesIndex.value = await $fetch<NotesIndex>('/notes/index.json')
+  } catch {
+    notesLoaded = false
+  }
+})
+const openNote = (path: string) => {
+  open.value = false
+  return navigateTo(path)
+}
+
 const github = socials.find(s => s.label === 'GitHub')!
 const linkedin = socials.find(s => s.label === 'LinkedIn')!
 
@@ -47,6 +65,25 @@ const groups = computed(() => [
     }))
   },
   {
+    id: 'notes',
+    label: 'Notes',
+    items: [
+      { label: 'All notes', suffix: 'book', icon: 'i-tabler-notebook', onSelect: () => openNote('/notes') },
+      ...notesIndex.value.notes.map(n => ({
+        label: n.title,
+        suffix: n.chapter,
+        icon: 'i-tabler-file-text',
+        onSelect: () => openNote(n.path)
+      })),
+      ...notesIndex.value.headings.map(h => ({
+        label: h.title,
+        suffix: h.note,
+        icon: 'i-tabler-hash',
+        onSelect: () => openNote(h.path)
+      }))
+    ]
+  },
+  {
     id: 'actions',
     label: 'Actions',
     items: [
@@ -63,13 +100,13 @@ const groups = computed(() => [
   <UModal
     v-model:open="open"
     title="Jump to a section"
-    description="Search sections, projects and actions"
+    description="Search sections, projects, notes and actions"
     :ui="{ content: 'bg-panel ring-line sm:max-w-xl', overlay: 'bg-ink/85' }"
   >
     <template #content>
       <UCommandPalette
         :groups="groups"
-        placeholder="Jump to a section…"
+        placeholder="Jump to a section or note…"
         close
         class="h-96"
         :ui="{

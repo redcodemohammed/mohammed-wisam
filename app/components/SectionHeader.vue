@@ -6,11 +6,13 @@ const props = defineProps<{
   mod: string
   title: string
   subtitle?: string
-  /** component file under app/components, for the "source" link */
+  /** file for the "source" link: a component name, or a path under app/ (e.g. pages/notes/index.vue) */
   source: string
+  /** heading level, so a page title can be an h1 */
+  tag?: 'h1' | 'h2'
 }>()
 
-const sourceUrl = computed(() => `${sourceRepo}/app/components/${props.source}`)
+const sourceUrl = computed(() => `${sourceRepo}/app/${props.source.includes('/') ? props.source : `components/${props.source}`}`)
 </script>
 
 <template>
@@ -35,7 +37,7 @@ const sourceUrl = computed(() => `${sourceRepo}/app/components/${props.source}`)
         :aria-label="`View the source of the ${title} section on GitHub`"
       >source</a>
     </div>
-    <h2 class="font-display font-semibold text-3xl md:text-4xl tracking-[-0.01em] text-stone-50">{{ title }}</h2>
+    <component :is="tag ?? 'h2'" class="font-display font-semibold text-3xl md:text-4xl tracking-[-0.01em] text-stone-50">{{ title }}</component>
     <p v-if="subtitle" class="font-serif text-lg text-muted">{{ subtitle }}</p>
   </div>
 </template>
