@@ -2,6 +2,10 @@
 
 Each Markdown file in `content/notes/` is one note at `/notes/<file-name>`. The file name is the URL, so keep it short and don't rename it after publishing.
 
+## Visual editor (Nuxt Studio)
+
+Run `bun run dev` and click **Edit this page** (bottom left) on any page. Studio edits the Markdown files in `content/` directly, with a visual editor or a code editor, and a form for the frontmatter. It only runs locally; commit and push your changes as usual to publish.
+
 ## Frontmatter
 
 | Field | Required | What it does |

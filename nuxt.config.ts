@@ -20,6 +20,16 @@ export default defineNuxtConfig({
     }
   },
 
+  // Nuxt Studio: a visual editor for content/notes, only in `bun run dev`. It saves straight to the
+  // Markdown files on disk; commit and push as usual. (Editing on the live site would need server
+  // rendering instead of the static build.)
+  $development: {
+    modules: ['nuxt-studio'],
+    studio: {
+      repository: { provider: 'github', owner: 'redcodemohammed', repo: 'mohammed-wisam', branch: 'main' }
+    }
+  },
+
   content: {
     build: {
       markdown: {
