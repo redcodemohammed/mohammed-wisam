@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mohammed Wisam — CV</title>
+<meta name="author" content="Mohammed Wisam">
+<meta name="description" content="CV of Mohammed Wisam, Software Engineer (Full-Stack & Backend Systems)">
+<!--
+  Source of public/pdf/resume.pdf. Rebuild with: npm run resume  (see resume/README.md)
+
+  Styled after the site's Rust theme (copper accents, Fira Sans / Fira Code, rustdoc-like
+  headings and inline code), but kept ATS-friendly: one column, real text, standard section
+  names, white page. Decoration is CSS only, so the extracted text stays clean.
+  Do not add a phone number to this file.
+-->
+<link rel="stylesheet" href="../app/assets/fonts/fonts.css">
+<style>
+  /* Static Fira Code cuts (see README): the site's variable Fira Code prints as Type 3 glyphs. */
+  @font-face { font-family: 'Fira Code CV'; font-weight: 400; src: url('fonts/FiraCode-400.woff2') format('woff2'); }
+  @font-face { font-family: 'Fira Code CV'; font-weight: 500; src: url('fonts/FiraCode-500.woff2') format('woff2'); }
+  @font-face { font-family: 'Fira Code CV'; font-weight: 700; src: url('fonts/FiraCode-700.woff2') format('woff2'); }
+
+  @page { size: A4; margin: 13mm 15mm 13mm 15mm; }
+
+  :root {
+    --ink: #1a1411;
+    --copy: #3b302a;
+    --muted: #6f625a;
+    --accent: #b3330e;     /* accent-700: copper, ~6.6:1 on white */
+    --accent-bright: #d8430d;
+    --rule: #ead9cc;
+    --code-bg: #fbf1ea;
+    --code-line: #f2dccd;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    margin: 0;
+    font-family: 'Fira Sans', ui-sans-serif, system-ui, sans-serif;
+    font-size: 9.6pt;
+    line-height: 1.42;
+    color: var(--copy);
+    background: #fff;
+  }
+  a { color: inherit; text-decoration: none; }
+  strong, b { color: var(--ink); font-weight: 600; }
+  em { font-style: normal; }
+  .mono, code, .headline, .contact, h2, .date, .stack { font-variant-ligatures: none; }
+  .nobr { white-space: nowrap; }
+  code.end { margin-right: 0; } /* sentence-final chip: no gap before the period */
+  .mono, code { font-family: 'Fira Code CV', ui-monospace, monospace; }
+
+  /* Inline code, rustdoc style */
+  code {
+    font-size: 0.9em;
+    font-weight: 500;
+    color: var(--ink);
+    background: var(--code-bg);
+    border-radius: 1.5pt;
+    /* box-shadow, not padding/border, so the chip adds no gap that text extraction reads as a space */
+    box-shadow: 0 0 0 0.9pt var(--code-bg), 0 0 0 1.4pt var(--code-line);
+    margin: 0 1.3pt;
+    white-space: nowrap;
+  }
+
+  /* ---------- Header ---------- */
+  header {
+    position: relative;
+    padding: 0 0 9pt 11pt;
+    border-left: 3pt solid var(--accent-bright);
+    margin-bottom: 9pt;
+  }
+  header img.ferris {
+    position: absolute;
+    top: -2pt;
+    right: 0;
+    width: 58pt;
+    height: auto;
+  }
+  h1 {
+    margin: 0;
+    font-size: 23pt;
+    line-height: 1.1;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -0.2pt;
+  }
+  .headline {
+    margin: 3pt 0 7pt;
+    font-family: 'Fira Code CV', ui-monospace, monospace;
+    font-size: 10pt;
+    font-weight: 500;
+    color: var(--accent);
+  }
+  .contact {
+    margin: 0;
+    padding-right: 66pt;
+    font-family: 'Fira Code CV', ui-monospace, monospace;
+    font-size: 8.1pt;
+    line-height: 1.6;
+    color: var(--ink);
+  }
+  .contact .k { color: var(--muted); }
+  .contact .sep { color: var(--rule); padding: 0 3pt; }
+  .contact a { border-bottom: 0.6pt solid var(--code-line); }
+
+  .summary { margin: 0 0 4pt; color: var(--copy); }
+
+  /* ---------- Sections ---------- */
+  h2 {
+    margin: 11pt 0 6pt;
+    padding-bottom: 2.5pt;
+    border-bottom: 0.8pt solid var(--rule);
+    font-family: 'Fira Code CV', ui-monospace, monospace;
+    font-size: 10.2pt;
+    font-weight: 700;
+    letter-spacing: 0.3pt;
+    color: var(--accent);
+    break-after: avoid;
+  }
+
+  .entry { margin: 0 0 7pt; break-inside: avoid; }
+  .entry-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10pt;
+  }
+  h3 {
+    margin: 0;
+    font-size: 10.1pt;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  h3 .org { color: var(--accent); font-weight: 600; }
+  h3 .meta { color: var(--muted); font-weight: 400; font-size: 9pt; }
+  .date {
+    flex: none;
+    font-family: 'Fira Code CV', ui-monospace, monospace;
+    font-size: 8.1pt;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .sub { margin: 0.5pt 0 0; color: var(--muted); font-size: 8.9pt; }
+
+  ul { margin: 2.5pt 0 0; padding-left: 12pt; }
+  li { margin: 0 0 1.6pt; padding-left: 1pt; }
+  li::marker { color: var(--accent-bright); font-size: 0.85em; }
+
+  .stack {
+    font-family: 'Fira Code CV', ui-monospace, monospace;
+    font-size: 8.2pt;
+    color: var(--copy);
+  }
+  .stack strong { font-family: 'Fira Sans', sans-serif; font-size: 9.3pt; }
+
+  /* Skills */
+  .skills h3 { font-size: 9.6pt; margin-bottom: 1pt; }
+  .familiar { margin: 4pt 0 0; }
+</style>
+</head>
+<body>
+
+<header>
+  <img class="ferris" src="../public/ferris/ferris.svg" alt="">
+  <h1>Mohammed Wisam</h1>
+  <p class="headline">Software Engineer — Full-Stack &amp; Backend Systems</p>
+  <p class="contact">
+    <span class="k">Email:</span> <a href="mailto:mo.wisam@proton.me">mo.wisam@proton.me</a><span class="sep">|</span>
+    <span class="k">GitHub:</span> <a href="https://github.com/redcodemohammed/">redcodemohammed</a><span class="sep">|</span>
+    <span class="k">LinkedIn:</span> <a href="https://www.linkedin.com/in/redcodemohammed/">redcodemohammed</a><br>
+    <span class="k">Website:</span> <a href="https://mohammedwisam.is-a.dev/">mohammedwisam.is-a.dev</a><span class="sep">|</span>
+    <span class="k">YouTube:</span> <a href="https://www.youtube.com/@%D9%85%D8%AD%D9%85%D8%AF_%D9%88%D8%B3%D8%A7%D9%85" dir="rtl" style="font-family: sans-serif">محمد وسام</a><span class="sep">|</span>
+    <span class="k">Location:</span> Karbala, Iraq
+  </p>
+</header>
+
+<p class="summary">Full-Stack Software Engineer with production experience building scalable APIs, real-time systems, and automated DevOps workflows. Proven track record modernizing legacy architectures, standardizing Docker and CI/CD pipelines, and delivering complete web and mobile products end-to-end across TypeScript, Rust, and Nuxt / React frontends.</p>
+
+<h2>EXPERIENCE</h2>
+
+<section class="entry">
+  <div class="entry-head">
+    <h3>Software Engineer — <span class="org">Al Qaseh</span> <span class="meta">(Full-Time, On-Site)</span></h3>
+    <span class="date">Oct 2024 – Present</span>
+  </div>
+  <ul>
+    <li><strong>Production delivery overhaul:</strong> Replaced a production setup running Vite's dev server under PM2 with Nginx-served build artifacts, then added CI/CD and a self-hosted Docker registry — releases went from uploading an archive and running yarn per server to pushing a tag and restarting a built image.</li>
+    <li><strong>Image delivery:</strong> Added a Nuxt server-side image proxy with optimization and caching, cutting the initial image payload from ~15 MB to a few KB.</li>
+    <li><strong>Frontend modularization:</strong> Restructured a monolithic Nuxt frontend into 8–9 feature layers over 3–4 shared core layers (UI, API, core, i18n).</li>
+    <li><strong>Backend job redesign:</strong> Moved long-running work out of client-bound request context into Go backend goroutines, persisting job status in PostgreSQL.</li>
+    <li><strong>Mobile packages:</strong> Developed specialized Flutter packages for reliable Bluetooth hardware communication.</li>
+    <li><strong>Reliability fix:</strong> Diagnosed and fixed an unclosed PostgreSQL transaction that had been blocking requests in production for roughly a year.</li>
+  </ul>
+</section>
+
+<section class="entry">
+  <div class="entry-head">
+    <h3>Front-end Web Developer — <span class="org">Alkawkab Aldori</span> <span class="meta">(Remote)</span></h3>
+    <span class="date">Mar 2024 – Aug 2024</span>
+  </div>
+  <ul>
+    <li>Built features for a real-estate seller platform using React and CSS as part of the frontend team — installment management, an interactive building/apartment map, voucher printing, and real-time in-app notifications; mentored 2 junior frontend developers for a month.</li>
+  </ul>
+</section>
+
+<section class="entry">
+  <div class="entry-head">
+    <h3>Front-end Web Developer — <span class="org">Digital Logic</span> <span class="meta">(On-Site, Baghdad)</span></h3>
+    <span class="date">Dec 2023 – Jan 2024</span>
+  </div>
+  <ul>
+    <li>Built a Vue 3 and TypeScript library of generic components, then launched a new project on top of it with foundational CRUD pages, user role management, and navigation flows.</li>
+  </ul>
+</section>
+
+<section class="entry">
+  <div class="entry-head">
+    <h3>Full-Stack Web Developer — <span class="org">Alkafeel Information Technology Center</span> <span class="meta">(Full-Time, On-Site)</span></h3>
+    <span class="date">May 2023 – Jul 2023</span>
+  </div>
+  <ul>
+    <li><strong>Modular architecture:</strong> Engineered a modular <code>Nuxt 3</code> architecture supporting independently configurable <span class="nobr">sub-projects</span>, improving multi-project maintainability.</li>
+    <li><strong>Secure workflow:</strong> Built a multi-step application workflow featuring <code>Web Crypto API</code> client-side encryption, browser-side image caching, and animated state transitions.</li>
+  </ul>
+</section>
+
+<section class="entry">
+  <div class="entry-head">
+    <h3>Full-Stack Web Developer — <span class="org">MetaluxTech</span> <span class="meta">(Part-Time, Remote)</span></h3>
+    <span class="date">Jan 2023 – Apr 2023</span>
+  </div>
+  <ul>
+    <li><strong>Media pipeline:</strong> Built an automated image-processing pipeline using <code>ImageMagick</code> to standardize and accelerate media conversion tasks.</li>
+    <li><strong>CI/CD:</strong> Automated cross-platform build and release workflows for Windows and Linux using <code class="end">GitHub Actions</code>.</li>
+  </ul>
+</section>
+
+<h2>TECHNICAL SKILLS</h2>
+
+<section class="entry skills">
+  <h3>Core</h3>
+  <ul>
+    <li><strong>Languages &amp; runtime:</strong> TypeScript, Rust, Node.js, Bun</li>
+    <li><strong>Frameworks:</strong> NestJS, AdonisJS, Axum</li>
+    <li><strong>APIs:</strong> REST, OpenAPI, Buf (Protobuf / gRPC), WebSockets</li>
+    <li><strong>Data:</strong> PostgreSQL, Redis, SQLx, Prisma, Drizzle</li>
+    <li><strong>Infra &amp; ops:</strong> Linux (daily driver — Bash/Fish scripting, systemd, SSH, networking, firewalls), Docker, Nginx, GitHub Actions, Dokploy, Logto, Infisical</li>
+    <li><strong>Frontend &amp; mobile:</strong> Vue 3, Nuxt, React, React Native (Expo), Tailwind CSS</li>
+  </ul>
+  <p class="familiar"><strong>Familiar:</strong> Go, Elysia.js, Tonic (gRPC), MongoDB, Mongoose, SeaORM, Podman, Next.js, Svelte, Flutter, C++</p>
+</section>
+
+<h2>PROJECTS &amp; ARCHITECTURE</h2>
+
+<section class="entry">
+  <h3>ShopZoon (AstraIQ) | Multi-Tenant E-Commerce &amp; POS Platform</h3>
+  <p class="sub">(Co-Founder &amp; Technical Lead · self-built · in progress) — <a href="https://stage.shopzoon.net/"><strong>Website</strong></a></p>
+  <ul>
+    <li class="stack"><strong>Stack:</strong> Rust (Axum, Tonic gRPC, SQLx/SeaORM), PostgreSQL, Buf, Logto, RustFS, Nuxt</li>
+    <li>Architecting a multi-tenant SaaS commerce and POS backend utilizing <code>gRPC and Protobuf (Buf)</code> for strict <span class="nobr">inter-service</span> API contracts and isolated tenant data flows.</li>
+    <li>Building a modular storefront rendering engine and merchant management interface in Nuxt.</li>
+    <li>Own end-to-end Linux server provisioning, container orchestration, reverse proxy configuration, and automated CI/CD deployment pipelines.</li>
+  </ul>
+</section>
+
+<section class="entry">
+  <h3>RafX | Modular Super-App Ecosystem</h3>
+  <p class="sub">(Client work — freelance · Jun 2026 – Oct 2026)</p>
+  <ul>
+    <li class="stack"><strong>Stack:</strong> Elysia.js (Bun), TypeScript, WebSockets, MongoDB, Redis, React Native, Nuxt</li>
+    <li>Architected a modular backend infrastructure with global feature-flagging and multi-unit commerce support to scale new vertical modules independently.</li>
+    <li>Built real-time WebSocket infrastructure and a Nuxt merchant dashboard, enabling low-latency synchronization across distributed clients; deployed the stack on Linux with Docker and automated CI/CD.</li>
+  </ul>
+</section>
+
+<section class="entry">
+  <h3>Whisper | High-Throughput Multi-Channel Notification Router</h3>
+  <p class="sub">(Self-built — finished)</p>
+  <ul>
+    <li class="stack"><strong>Stack:</strong> Rust (Axum, SQLx), PostgreSQL, Redis, AdonisJS</li>
+    <li>Designed and built a centralized multi-tenant notification routing microservice dispatching high-volume events across Webhooks, Telegram, Discord, Email, and Push channels.</li>
+    <li>Migrated core routing workloads from Node.js to <code>Rust (Axum)</code> with Redis queuing to raise concurrent throughput and reduce memory overhead.</li>
+  </ul>
+</section>
+
+<section class="entry">
+  <h3>Al-Mofeed | E-Commerce Storefront &amp; Inventory Management Platform</h3>
+  <p class="sub">(Client work — freelance · Feb 2026 – May 2026) — <a href="https://almofeed.astraiq.net/"><strong>Website</strong></a></p>
+  <ul>
+    <li class="stack"><strong>Stack:</strong> Bun, Elysia.js, TypeScript, Nuxt 4, PostgreSQL</li>
+    <li>Built a full-stack commercial e-commerce platform and admin dashboard for an enterprise printer and ink supply business, handling catalog management, order workflows, and inventory tracking.</li>
+  </ul>
+</section>
+
+<h2>EDUCATION &amp; COMMUNITY</h2>
+
+<section class="entry">
+  <div class="entry-head">
+    <h3>B.Sc. in Information Technology — <span class="org">University of Babylon</span></h3>
+    <span class="date">2019 – 2023</span>
+  </div>
+  <ul>
+    <li><strong>Google Developer Student Club (GDSC) — Core Member &amp; Technical Speaker:</strong> Delivered technical talks and mentored student developers on modern web and backend engineering.</li>
+    <li><strong>Al-Mustaqbal University — Workshop Lead:</strong> Led hands-on full-stack web development workshops bridging academic fundamentals with production engineering practices.</li>
+  </ul>
+</section>
+
+</body>
+</html>

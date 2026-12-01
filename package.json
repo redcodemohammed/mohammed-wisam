@@ -10,7 +10,8 @@
     "dev": "nuxt dev",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
-    "postinstall": "nuxt prepare"
+    "postinstall": "nuxt prepare",
+    "resume": "node resume/build.mjs"
   },
   "devDependencies": {
     "@nuxt/devtools": "^2.0.0",
