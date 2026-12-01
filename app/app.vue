@@ -3,12 +3,32 @@ import { profile } from '~/data/portfolio'
 
 useByMo()
 
+const title = `${profile.name} — ${profile.role}`
+const siteUrl = profile.website
+const ogImage = new URL('/og-image.png', siteUrl).href
+
 useSeoMeta({
-  title: `${profile.name} — ${profile.role}`,
+  title,
   description: profile.summary,
-  ogTitle: `${profile.name} — ${profile.role}`,
+  ogTitle: title,
   ogDescription: profile.summary,
-  ogType: 'website'
+  ogType: 'website',
+  ogUrl: siteUrl,
+  ogSiteName: profile.name,
+  ogImage,
+  ogImageWidth: 1200,
+  ogImageHeight: 630,
+  ogImageType: 'image/png',
+  ogImageAlt: title,
+  twitterCard: 'summary_large_image',
+  twitterTitle: title,
+  twitterDescription: profile.summary,
+  twitterImage: ogImage,
+  twitterImageAlt: title
+})
+
+useHead({
+  link: [{ rel: 'canonical', href: siteUrl }]
 })
 </script>
 
