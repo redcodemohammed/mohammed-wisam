@@ -27,7 +27,7 @@ export const about: { text: string, highlight?: boolean }[] = [
   { text: 'Rust and TypeScript', highlight: true },
   { text: ' backends, ' },
   { text: 'Nuxt', highlight: true },
-  { text: ' frontends, and infrastructure that ships with a git tag instead of a prayer. I dig into the unglamorous problems — hung transactions, 15 MB image payloads, dev servers running in production — and fix them for good.' }
+  { text: ' frontends, and infrastructure that ships with a git tag instead of a prayer. I enjoy the unglamorous work too: performance, reliability, and release pipelines that make shipping boring.' }
 ]
 
 export const socials = [
@@ -54,12 +54,12 @@ export const experience: Experience[] = [
     location: 'On-Site',
     type: 'Full-Time',
     points: [
-      'Replaced a production setup running Vite’s dev server under PM2 with Nginx-served build artifacts, then added CI/CD and a self-hosted Docker registry — releases went from uploading an archive and running yarn per server to pushing a tag and restarting a built image.',
-      'Added a Nuxt server-side image proxy with optimization and caching, cutting the initial image payload from ~15 MB to a few KB.',
-      'Restructured a monolithic Nuxt frontend into 8–9 feature layers over 3–4 shared core layers (UI, API, core, i18n).',
-      'Moved long-running work out of client-bound request context into Go backend goroutines, persisting job status in PostgreSQL.',
-      'Developed specialized Flutter packages for reliable Bluetooth hardware communication.',
-      'Diagnosed and fixed an unclosed PostgreSQL transaction that had been blocking requests in production for roughly a year.'
+      'Set up containerized builds and automated CI/CD pipelines for the team’s web applications.',
+      'Improved frontend performance with server-side image optimization and caching.',
+      'Organized a large Nuxt codebase into modular, reusable layers.',
+      'Built background-job processing in Go backend services.',
+      'Developed Flutter packages for Bluetooth hardware communication.',
+      'Worked across web, backend, mobile and infrastructure, from feature work to production support.'
     ]
   },
   {

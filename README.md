@@ -15,7 +15,7 @@ A single-page site covering my experience, skills, projects and education, with 
 
 All text on the site lives in [`app/data/portfolio.ts`](app/data/portfolio.ts): profile details, the hero tagline, the About paragraph, experience, skills, projects, education and social links. Change it there and the sections update; the components in `app/components/` only handle layout and animation.
 
-The resume served by the site is [`public/pdf/resume.pdf`](public/pdf/resume.pdf).
+The resume served by the site is [`public/pdf/resume.pdf`](public/pdf/resume.pdf). It is built from [`resume/resume.html`](resume/resume.html) with `npm run resume`; see [`resume/README.md`](resume/README.md).
 
 ## Running locally
 
