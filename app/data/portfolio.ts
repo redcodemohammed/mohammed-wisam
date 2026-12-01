@@ -2,7 +2,7 @@ export const profile = {
   name: 'Mohammed Wisam',
   role: 'Full-Stack & Backend Systems Engineer',
   summary:
-    'Full-Stack Software Engineer with production experience building scalable APIs, real-time systems, and automated DevOps workflows. Proven track record modernizing legacy architectures, standardizing Docker and CI/CD pipelines, and delivering complete web and mobile products end-to-end across TypeScript, Rust, and Nuxt / React frontends.',
+    'Full-Stack Software Engineer with production experience building scalable APIs, real-time systems, and automated DevOps workflows. Proven track record modernizing legacy architectures, standardizing Docker and CI/CD pipelines, and delivering complete web and mobile products end-to-end across Rust, TypeScript, and Nuxt / React frontends.',
   location: 'Karbala, Iraq',
   email: 'mo.wisam@proton.me',
   website: 'https://mohammedwisam.is-a.dev/',
@@ -11,7 +11,7 @@ export const profile = {
   githubUrl: 'https://github.com/redcodemohammed/',
   availability: 'open to opportunities',
   tagline:
-    'I build scalable APIs, real-time systems, and automated DevOps workflows — modernizing legacy architectures and shipping complete products end-to-end across TypeScript, Rust, and Nuxt / React.',
+    'I build scalable APIs, real-time systems, and automated DevOps workflows — modernizing legacy architectures and shipping complete products end-to-end across Rust, TypeScript, and Nuxt / React.',
   currently: 'Software Engineer @ Al Qaseh',
   building: 'ShopZoon (AstraIQ)',
   /** printed when the hero code panel is "run" */
@@ -108,7 +108,7 @@ export const experience: Experience[] = [
 ]
 
 export const skillGroups = [
-  { title: 'Languages & Runtime', skills: ['TypeScript', 'Rust', 'Node.js', 'Bun'] },
+  { title: 'Languages & Runtime', skills: ['Rust', 'TypeScript', 'Node.js', 'Bun'] },
   { title: 'Frameworks', skills: ['NestJS', 'AdonisJS', 'Axum', 'Elysia.js'] },
   { title: 'APIs', skills: ['REST', 'OpenAPI', 'Buf (Protobuf / gRPC)', 'WebSockets'] },
   { title: 'Data', skills: ['PostgreSQL', 'Redis', 'SQLx', 'Prisma', 'Drizzle'] },
