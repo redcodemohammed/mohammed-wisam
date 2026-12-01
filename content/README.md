@@ -17,6 +17,22 @@ Each Markdown file in `content/notes/` is one note at `/notes/<file-name>`. The 
 | `tags` | no | List of short tags |
 | `draft` | no | `true` shows the note in `bun run dev` only, never in the build |
 
+## Series
+
+Give every part the same `series` name and a `part` number. Each part then shows a box listing all parts, in order:
+
+```yaml
+# content/notes/node-to-axum-1.md
+series: From Node.js to Axum
+part: 1
+
+# content/notes/node-to-axum-2.md
+series: From Node.js to Axum
+part: 2
+```
+
+The parts can sit in any chapter, but keeping them in one chapter keeps the sidebar tidy. The `placeholder-node-to-axum-*.md` notes are a full three-part example.
+
 ## Code blocks
 
     ```rust [src/main.rs]           filename tab

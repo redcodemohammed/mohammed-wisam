@@ -99,7 +99,7 @@ body {
   content: ' #';
   color: var(--color-accent-400);
 }
-.note-prose a:not(.note-code a) {
+.note-prose a:not(.note-code a, :is(h2, h3, h4) a) {
   @apply text-accent-300 underline decoration-accent-700 underline-offset-4 hover:text-accent-200 hover:decoration-accent-400;
 }
 .note-prose strong {

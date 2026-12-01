@@ -12,14 +12,21 @@ export const useNotes = () =>
     return (import.meta.dev ? query : query.where('draft', '=', false)).all() as Promise<NoteSummary[]>
   }, { default: () => [] as NoteSummary[] })
 
-/** Group notes into sidebar chapters; the chapter with the newest note comes first. */
+/**
+ * Group notes into sidebar chapters. The chapter with the newest note comes first;
+ * inside a chapter notes read top to bottom like a book (oldest first, series parts in order).
+ */
 export const groupByChapter = (notes: NoteSummary[]) => {
   const chapters = new Map<string, NoteSummary[]>()
   for (const note of notes) {
     if (!chapters.has(note.chapter)) chapters.set(note.chapter, [])
     chapters.get(note.chapter)!.push(note)
   }
-  return [...chapters].map(([title, items]) => ({ title, notes: items }))
+  const bookOrder = (a: NoteSummary, b: NoteSummary) =>
+    a.series && a.series === b.series && a.part != null && b.part != null
+      ? a.part - b.part
+      : a.date.localeCompare(b.date)
+  return [...chapters].map(([title, items]) => ({ title, notes: [...items].sort(bookOrder) }))
 }
 
 export const formatNoteDate = (date: string, style: 'long' | 'short' = 'long') =>
