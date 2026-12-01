@@ -1,6 +1,6 @@
 ---
 title: "Example series, part 2: Rewriting the routes in Axum"
-description: Placeholder. The middle part of the example series, with older and newer links on both sides. Delete before launch.
+description: The middle part of the example series, with older and newer links on both sides.
 date: "2026-12-04"
 chapter: Example series
 series: "Example: From Node.js to Axum"
@@ -8,7 +8,7 @@ part: 2
 tags: [rust, axum, example]
 ---
 
-> **Placeholder.** Part 2 of an example series. Delete before launch.
+> **Example.** Part 2 of an example series.
 
 The middle of a series has links both ways: the series box at the top, and older and newer notes at the bottom.
 

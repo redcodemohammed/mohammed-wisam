@@ -1,6 +1,6 @@
 ---
 title: "Example series, part 3: Shipping it next to the old service"
-description: Placeholder. The last part of the example series. Delete before launch.
+description: The last part of the example series.
 date: "2026-12-05"
 chapter: Example series
 series: "Example: From Node.js to Axum"
@@ -8,7 +8,7 @@ part: 3
 tags: [rust, docker, example]
 ---
 
-> **Placeholder.** Part 3 of an example series. Delete before launch.
+> **Example.** Part 3 of an example series.
 
 The last part of a series only links back. If a part has a video, add `youtube:` to its frontmatter and the player appears above the text.
 
