@@ -2,7 +2,12 @@
 import { profile } from '~/data/portfolio'
 
 const jumpOpen = useJumpOpen()
-const navLinks = sections.filter(s => ['about', 'experience', 'projects', 'contact'].includes(s.id))
+const navLinks = [
+  ...sections.filter(s => ['about', 'experience', 'projects'].includes(s.id)).map(s => ({ label: s.label, to: `/#${s.id}` })),
+  { label: 'Notes', to: '/notes' },
+  { label: 'Contact', to: '/#contact' }
+]
+const route = useRoute()
 </script>
 
 <template>
@@ -20,16 +25,18 @@ const navLinks = sections.filter(s => ['about', 'experience', 'projects', 'conta
         @click="jumpOpen = true"
       >
         <UIcon name="i-tabler-search" class="size-4" />
-        <span class="flex-1 text-left">Jump to a section…</span>
+        <span class="flex-1 text-left">Jump to a section or note…</span>
         <kbd class="font-mono text-xs border border-line rounded px-1.5 text-muted">S</kbd>
       </button>
 
       <nav aria-label="Primary" class="ml-auto flex items-center gap-1 sm:gap-6">
         <a
           v-for="link in navLinks"
-          :key="link.id"
-          :href="`/#${link.id}`"
-          class="hidden md:inline text-[15px] text-muted hover:text-stone-50 transition-colors"
+          :key="link.to"
+          :href="link.to"
+          class="hidden md:inline text-[15px] transition-colors"
+          :class="link.to === '/notes' && route.path.startsWith('/notes') ? 'text-accent-300' : 'text-muted hover:text-stone-50'"
+          :aria-current="link.to === '/notes' && route.path.startsWith('/notes') ? 'page' : undefined"
         >{{ link.label }}</a>
         <UButton
           class="sm:hidden"

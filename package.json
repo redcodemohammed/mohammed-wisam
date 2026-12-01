@@ -16,13 +16,17 @@
   "devDependencies": {
     "@nuxt/devtools": "^2.0.0",
     "@nuxt/ui": "^3.0.0",
-    "nuxt": "^4.0.0"
+    "nuxt": "^4.0.0",
+    "nuxt-studio": "^1.8.2"
   },
   "dependencies": {
     "@iconify-json/logos": "^1.2.0",
     "@iconify-json/mdi": "^1.2.0",
     "@iconify-json/tabler": "^1.2.0",
+    "@nuxt/content": "^3.17.0",
     "@nuxtjs/google-fonts": "^3.2.0",
-    "@vueuse/nuxt": "^13.0.0"
+    "@takumi-rs/core": "^2.22.1",
+    "@vueuse/nuxt": "^13.0.0",
+    "nuxt-og-image": "^7.3.0"
   }
 }

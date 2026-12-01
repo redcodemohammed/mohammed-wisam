@@ -69,3 +69,76 @@ body {
     scroll-behavior: auto;
   }
 }
+
+/* ---- Notes: mdBook-like reading column (serif body, Fira headings, rustdoc code) ---- */
+.note-prose {
+  @apply font-serif text-[18.5px] leading-[1.75] text-copy;
+}
+.note-prose > * + * {
+  margin-top: 1.25em;
+}
+.note-prose h2,
+.note-prose h3,
+.note-prose h4 {
+  @apply font-display font-semibold text-stone-50 tracking-[-0.005em] leading-snug;
+}
+.note-prose h2 {
+  @apply text-[1.65rem] mt-14 pb-2 border-b border-line;
+}
+.note-prose h3 {
+  @apply text-[1.3rem] mt-10;
+}
+.note-prose h4 {
+  @apply text-lg mt-8;
+}
+.note-prose :is(h2, h3, h4) a {
+  color: inherit;
+  text-decoration: none;
+}
+.note-prose :is(h2, h3, h4) a:hover::after {
+  content: ' #';
+  color: var(--color-accent-400);
+}
+.note-prose a:not(.note-code a, :is(h2, h3, h4) a) {
+  @apply text-accent-300 underline decoration-accent-700 underline-offset-4 hover:text-accent-200 hover:decoration-accent-400;
+}
+.note-prose strong {
+  @apply text-stone-50 font-semibold;
+}
+.note-prose :not(pre) > code {
+  @apply font-mono text-[0.84em] text-syn-field bg-panel-2 border border-line rounded px-1.5 py-0.5;
+}
+.note-prose ul,
+.note-prose ol {
+  @apply pl-6;
+}
+.note-prose ul {
+  list-style: disc;
+}
+.note-prose ol {
+  list-style: decimal;
+}
+.note-prose li + li {
+  margin-top: 0.4em;
+}
+.note-prose li::marker {
+  color: var(--color-accent-500);
+}
+.note-prose blockquote {
+  @apply border-l-2 border-accent-500 bg-panel rounded-r-lg px-5 py-3 text-muted;
+}
+.note-prose hr {
+  @apply border-line my-12;
+}
+.note-prose img {
+  @apply rounded-xl border border-line;
+}
+.note-prose table {
+  @apply w-full text-[16px] border-collapse font-display;
+}
+.note-prose th {
+  @apply text-left font-semibold text-stone-50 border-b border-line px-3 py-2;
+}
+.note-prose td {
+  @apply border-b border-line px-3 py-2 align-top;
+}

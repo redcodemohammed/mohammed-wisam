@@ -7,6 +7,7 @@
       <ExperienceSection />
       <SkillsSection />
       <ProjectsSection />
+      <NotesSection />
       <EducationSection />
       <ContactSection />
     </main>
