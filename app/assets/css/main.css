@@ -46,6 +46,33 @@
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/*
+ * The site is dark only. Nuxt UI picks its text and surface colours from a `.dark` class that
+ * the color-mode module adds at runtime; when a stored or system preference leaves it off,
+ * components fell back to light-mode tokens (near-black text on our dark panels).
+ * Pin the tokens to the site palette whatever the class says.
+ */
+:root,
+.light,
+.dark {
+  color-scheme: dark;
+  --ui-text-dimmed: var(--color-dim);
+  --ui-text-muted: var(--color-muted);
+  --ui-text-toned: var(--color-copy);
+  --ui-text: var(--color-copy);
+  --ui-text-highlighted: var(--color-stone-100);
+  --ui-text-inverted: var(--color-ink);
+  --ui-bg: var(--color-ink);
+  --ui-bg-muted: var(--color-panel);
+  --ui-bg-elevated: var(--color-panel-2);
+  --ui-bg-accented: var(--color-line);
+  --ui-bg-inverted: var(--color-stone-100);
+  --ui-border: var(--color-line);
+  --ui-border-muted: var(--color-line);
+  --ui-border-accented: var(--color-line);
+  --ui-border-inverted: var(--color-stone-100);
+}
+
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
